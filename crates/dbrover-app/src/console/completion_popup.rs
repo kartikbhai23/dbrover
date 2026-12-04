@@ -56,7 +56,9 @@ pub fn follow_editor(ui: &Ui, console: &mut QueryConsole, output: &TextEditOutpu
             .chars()
             .next_back();
         match typed {
-            Some(c) if c.is_alphanumeric() || c == '_' || c == '.' => {
+            Some(c)
+                if console.editor.is_typing() && (c.is_alphanumeric() || c == '_' || c == '.') =>
+            {
                 console.open_completion(false);
             }
             _ => console.close_completion(),

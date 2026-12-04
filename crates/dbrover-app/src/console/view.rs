@@ -11,7 +11,7 @@ use super::{
     cell_viewer, completion_popup, problems, results,
 };
 use crate::code_editor::highlight::Marks;
-use crate::code_editor::{self, EditorView, Found, find_bar};
+use crate::code_editor::{self, EditorView, Found, VimLanguage, find_bar};
 use crate::icons::{self, Role};
 use crate::keymap::{Action, Keymap};
 use crate::picture::PictureFormat;
@@ -160,6 +160,8 @@ pub struct ConsoleContext<'a> {
     pub snippets: &'a [&'a Snippet],
     /// The tile server the value panel's map draws over, if the user chose one (W19g).
     pub basemap: Option<&'a crate::map_tiles::Basemap>,
+    /// Vim mode and the line numbers, from Settings › Editor (W21i).
+    pub editor: dbrover_store::EditorSettings,
 }
 
 pub fn show(
@@ -321,6 +323,7 @@ fn perform(console: &QueryConsole, action: Action, actions: &mut Vec<ConsoleActi
         | Action::OpenFile
         | Action::Settings
         | Action::QuickOpen
+        | Action::ToggleVim
         | Action::Commands
         | Action::Save
         | Action::SaveAs
@@ -398,6 +401,7 @@ fn is_enabled(console: &QueryConsole, action: Action) -> bool {
         | Action::OpenFile
         | Action::Settings
         | Action::QuickOpen
+        | Action::ToggleVim
         | Action::Commands
         | Action::Save
         | Action::SaveAs
@@ -467,6 +471,7 @@ fn toolbar_icon(action: Action) -> Option<(&'static str, Role)> {
         | Action::OpenFile
         | Action::Settings
         | Action::QuickOpen
+        | Action::ToggleVim
         | Action::Commands
         | Action::Save
         | Action::SaveAs
@@ -518,6 +523,8 @@ fn toolbar(
             ui.colored_label(palette.error, "Not formatted")
                 .on_hover_text(error);
         }
+        ui.add_space(6.0);
+        code_editor::mode_line(ui, &console.editor);
     });
 }
 
@@ -819,6 +826,11 @@ fn editor(
                     console.problems.shown(),
                     console.chart_problems.shown(),
                 ),
+                settings: context.editor,
+                language: VimLanguage {
+                    statements: &|text| language.split(text),
+                    line_comment: Some(language.line_comment()),
+                },
             };
             let output = code_editor::edit(ui, &mut console.editor, &view);
             if output.response.changed() {
