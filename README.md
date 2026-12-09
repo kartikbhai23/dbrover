@@ -99,6 +99,7 @@ UI: **egui** (via `eframe`) with **egui_dock** for dockable panels.
 
 | Document | What it covers |
 | --- | --- |
+| [Docs index](docs/README.md) | Complete index of architecture notes, design docs, ADRs, and reviews |
 | [User manual](book/src/SUMMARY.md) | Installing and using DbRover, for people who have never seen it |
 | [Vision](docs/vision.md) | Goals, non-goals, terminology, what "personalised" means |
 | [Architecture](docs/architecture.md) | Crates, threading model, data flow, core types |
