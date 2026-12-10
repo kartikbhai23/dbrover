@@ -178,7 +178,6 @@ fn row_line(
     let row_id = ui.id().with("row_hovered");
     let was_hovered = ui.ctx().data(|d| d.get_temp::<bool>(row_id).unwrap_or(false));
     let mut open_clicked = false;
-    let mut button_hovered = false;
     let mut button_focused = false;
     let response = ui
         .horizontal(|ui| {
@@ -205,7 +204,6 @@ fn row_line(
                     ui.set_opacity(0.0);
                 }
                 let button = ui.small_button("Open row");
-                button_hovered = button.hovered();
                 button_focused = button.has_focus();
                 open_clicked = button.clicked();
             });
@@ -213,7 +211,7 @@ fn row_line(
         .response
         .interact(Sense::click())
         .on_hover_text("Double-click to open the row");
-    let is_hovered = response.hovered() || button_hovered || button_focused;
+    let is_hovered = ui.rect_contains_pointer(response.rect) || button_focused;
     if is_hovered != was_hovered {
         ui.ctx().data_mut(|d| d.insert_temp(row_id, is_hovered));
         ui.ctx().request_repaint();
