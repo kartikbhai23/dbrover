@@ -18,14 +18,15 @@ Index of DbRover's contributor guides, architecture notes, feature designs, arch
 - [Roadmap](roadmap.md) — Milestones and feature tracks with exit criteria
 - [Brand](brand.md) — The logo, its files, and the colour palette
 - [DbRover and other database tools](comparison.md) — Feature comparison against other desktop database clients
-- [A cookbook of worked examples](cookbook.md) — Worked examples across SQL, NoSQL, and cloud engines
 - [Measurements: start-up and size](measurements.md) — Start-up time and binary size benchmarks
-- [More databases](databases.md) — Roadmap for additional SQL engines and what each needs
-- [NoSQL databases](nosql.md) — Design plan for Redis, MongoDB, Elasticsearch, and Cassandra
-- [Cloud and big data](cloud-data.md) — Design plan for DynamoDB, Athena, BigQuery, and Trino
-- [A well-rounded app](well-rounded.md) — Portable configuration, safety levels, SSH, audit history, and grid polish
 
 ## Design notes by feature
+
+- [A cookbook of worked examples](cookbook.md) — Worked examples across SQL, NoSQL, and cloud engines
+- [More databases](databases.md) — Roadmap for additional SQL engines and what each needs
+- [NoSQL databases](nosql.md) — Design of Redis, MongoDB, Elasticsearch, and Cassandra
+- [Cloud and big data](cloud-data.md) — Design of DynamoDB, Athena, BigQuery, and Trino
+- [A well-rounded app](well-rounded.md) — Portable configuration, safety levels, SSH, audit history, and grid polish
 
 - [`features/`](features/) — Core v1 feature specifications:
   - [Connection explorer](features/connection-explorer.md) — Data sources, catalog tree, and introspection
@@ -52,7 +53,7 @@ Index of DbRover's contributor guides, architecture notes, feature designs, arch
 - [Renderers: drawing without OpenGL 2](renderers.md) — Graphics backend choices and fallback renderers
 - [The report's page and its editor](report-editor.md) — Report page layout and interactive editor
 - [Reports](reporting.md) — Report definitions and rendering
-- [Reports at scale](reports-at-scale.md) — Performance and pagination for large reports
+- [Reports at scale](reports-at-scale.md) — Reports whose sources are too big for one machine's guardrails
 - [Comparing schemas](schema-compare.md) — Schema diffing and comparison views
 - [Server activity](server-activity.md) — Live server sessions, processes, and activity monitoring
 - [Users beyond PostgreSQL](users-beyond-postgres.md) — User and role management across engines
