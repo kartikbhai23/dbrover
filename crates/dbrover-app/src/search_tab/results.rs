@@ -176,7 +176,9 @@ fn row_line(
     let font = TextStyle::Monospace.resolve(ui.style());
     let key = &planned.table.key;
     let row_id = ui.id().with("row_hovered");
-    let was_hovered = ui.ctx().data(|d| d.get_temp::<bool>(row_id).unwrap_or(false));
+    let was_hovered = ui
+        .ctx()
+        .data(|d| d.get_temp::<bool>(row_id).unwrap_or(false));
     let mut open_clicked = false;
     let mut button_focused = false;
     let response = ui
